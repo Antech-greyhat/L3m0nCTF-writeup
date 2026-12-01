@@ -14,9 +14,19 @@ The L3m0nCTF Channel 0 challenge card gives this goal.
 >
 > The flag looks like `L3m0n{...}`
 
-## Finding
+## What happened
 
-The lesson describes a server that treats a role stored in a Base64-encoded browser cookie as proof of permission. Base64 represents bytes as text. Trusting the browser-supplied role puts the authorization decision under the client's control.
+The prompt says the jar opens for an admin. The first capture shows the initial cookie being inspected. The decoded data was a JSON object with a user and a guest role, so the browser held a claim about the session's permissions.
+
+![Cookie inspection showing Base64 decoding with the session data redacted](assets/cookie-monsters-jar-cookie-inspection.png)
+
+The later capture shows the jar open and the server's admin-only message. An ordinary browser session had reached the privileged response.
+
+![Cookie Monster's Jar page showing the jar open and its admin message](assets/cookie-monsters-jar-jar-open.png)
+
+## Why it worked
+
+The lesson describes a server that treated the role carried by the browser as proof of permission. Base64 represents bytes as text. Authorization depends on who can vouch for the role and whether it matches the account's current permissions.
 
 In a production site, that could expose privileged data or actions to ordinary users. [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 
