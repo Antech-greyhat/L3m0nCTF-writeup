@@ -14,9 +14,19 @@ The L3m0nCTF Channel 0 challenge card gives this goal.
 >
 > The flag looks like `L3m0n{...}`
 
-## Finding
+## What happened
 
-The lesson shows how SQL injection arises when a login handler builds SQL by joining input text to the statement. The database can interpret submitted text as SQL syntax, which can change the conditions used to decide whether the login succeeds.
+The prompt points to how the login handles input. The first capture shows the username and password fields with the test values entered.
+
+![Villain's Login form with both submitted values redacted](assets/villains-login-form.png)
+
+The next capture shows the lair dashboard and a welcome message for the Supreme Villain role. That response confirms the test reached a privileged account.
+
+![Lair dashboard after login with the account name and flag redacted](assets/villains-login-dashboard.png)
+
+## Why it worked
+
+The lesson shows the login handler building a SQL statement by joining submitted text to SQL. That lets the database interpret part of a submitted value as query syntax and change the conditions used to decide whether the login succeeds.
 
 The same flaw in a production login can undermine authentication. Other effects depend on what the application's database account is allowed to read or change. [MITRE CWE-89](https://cwe.mitre.org/data/definitions/89.html)
 
